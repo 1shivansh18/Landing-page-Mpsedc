@@ -1,0 +1,231 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap");
+
+@import "./variables.css";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html[lang="hi"] body {
+  font-family: var(--font-hindi);
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--background-color);
+  color: var(--text-color);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.site-header-top {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  box-shadow: 0 4px 14px rgba(11, 31, 51, 0.16);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--heading-color);
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+section {
+  background-color: var(--background-color);
+}
+
+
+.card {
+  background-color: var(--surface-color);
+  color: var(--text-color);
+  border-color: var(--border-color);
+  box-shadow: var(--card-shadow);
+}
+
+.form-control,
+.form-select {
+  background-color: var(--surface-color);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--surface-color);
+  color: var(--text-color);
+}
+
+footer {
+  background-color: var(--surface-color);
+  color: var(--text-color);
+}
+
+/* What's New Card Headers */
+
+.scheme-header {
+  background: linear-gradient(110deg, #520d3e, #8b174f);
+}
+
+.offer-header {
+  background: linear-gradient(110deg, #951b45, #c52d3c);
+}
+
+.latest-header {
+  background: linear-gradient(110deg, #c52d3c, #f36b24);
+}
+
+/* Navbar */
+.main-navbar {
+  position: sticky;
+  top: var(--site-topbar-height, 32px);
+  z-index: 1020;
+  background-color: var(--navbar-bg);
+  font-family: "Inter", sans-serif;
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px rgba(11, 31, 51, 0.12);
+}
+
+.main-navbar .navbar-nav .nav-link {
+  color: var(--nav-link-color) !important;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 13px 15px;
+  transition: all 0.2s ease;
+}
+
+/* Hover and Active */
+.main-navbar .navbar-nav .nav-link:hover,
+.main-navbar .navbar-nav .nav-link:focus {
+  background-color: var(--primary-color);
+  color: #ffffff !important;
+  border-radius: 4px;
+}
+
+/* Dropdown */
+.main-navbar .dropdown-menu {
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  padding: 5px;
+}
+
+.main-navbar .dropdown-item {
+  color: var(--text-color);
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  padding: 9px 12px;
+}
+
+.main-navbar .dropdown-item:hover {
+  background-color: var(--primary-color);
+  color: #ffffff;
+}
+
+/* Booking Button */
+.booking-btn {
+  background-color: #d94335;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.booking-btn:hover {
+  background-color: #b92f24;
+  color: #ffffff;
+}
+
+/* Old Site Button */
+.old-site-btn {
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.old-site-btn:hover {
+  background-color: var(--primary-color);
+  color: #ffffff;
+}
+
+/* Mobile */
+@media (max-width: 991px) {
+  .main-navbar .navbar-nav .nav-link {
+    padding: 10px;
+  }
+
+  .navbar-actions {
+    padding: 10px 0;
+    flex-wrap: wrap;
+  }
+}
+
+[data-theme="dark"] .bg-white {
+  background-color: var(--surface-color) !important;
+}
+
+[data-theme="dark"] .text-dark {
+  color: var(--heading-color) !important;
+}
+
+[data-theme="dark"] .text-secondary {
+  color: var(--text-color) !important;
+}
+
+[data-theme="dark"] .input-group-text {
+  background-color: var(--surface-color);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+.enquire-modal .form-label {
+  color: var(--heading-color);
+}
+
+.enquire-modal .form-control,
+.enquire-modal .form-select {
+  background-color: var(--surface-color);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+.enquire-modal .form-control::placeholder {
+  color: var(--text-color);
+  opacity: 0.7;
+}
+
+.enquire-modal .form-control:focus,
+.enquire-modal .form-select:focus {
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--secondary-color) 25%, transparent);
+}
+
+.enquire-modal .form-select option {
+  background-color: var(--surface-color);
+  color: var(--text-color);
+}
