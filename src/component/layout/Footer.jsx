@@ -3,26 +3,26 @@ import {
   FaInstagram,
   FaYoutube,
   FaTwitter,
-  FaMapMarkerAlt,
   FaPhoneAlt,
   FaEnvelope,
   FaGlobe,
   FaExternalLinkAlt,
   FaBuilding,
 } from "react-icons/fa";
+import { Link } from "react-router-dom";
 import { useTheme } from "../../context/ThemeContext";
 import { translate as t } from "../../translations";
 
 export default function Footer() {
   const { language } = useTheme();
   const quickLinks = [
-    "Home",
-    "About Us",
-    "Our Projects",
-    "Running Schemes",
-    "What's New",
-    "E-Tender",
-    "Contact Us",
+    { label: "Home", to: "/" },
+    { label: "About Us", to: "/about/profile" },
+    { label: "Our Projects", to: "/#projects" },
+    { label: "Running Schemes", to: "/#whats-new" },
+    { label: "What's New", to: "/#whats-new" },
+    { label: "E-Tender", to: "/tender/reg-e-tender" },
+    { label: "Contact Us", to: "/#footer" },
   ];
 
   const citizenServices = [
@@ -36,7 +36,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer style={{ backgroundColor: "var(--primary-color)" }}>
+    <footer id="footer" style={{ backgroundColor: "var(--primary-color)" }}>
 
       <div className="container py-5">
         <div className="row g-4">
@@ -126,13 +126,13 @@ export default function Footer() {
 
             <ul className="list-unstyled">
               {quickLinks.map((item) => (
-                <li key={item} className="mb-3">
-                  <a
-                    href="#"
+                <li key={item.label} className="mb-3">
+                  <Link
+                    to={item.to}
                     className="text-white-50 text-decoration-none small"
                   >
-                    {t(item, language)}
-                  </a>
+                    {t(item.label, language)}
+                  </Link>
                 </li>
               ))}
             </ul>

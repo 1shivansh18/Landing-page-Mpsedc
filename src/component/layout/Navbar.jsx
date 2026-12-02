@@ -1,33 +1,11 @@
 import { FaHome } from "react-icons/fa";
+import { Link, NavLink } from "react-router-dom";
 import { useTheme } from "../../context/ThemeContext";
 import { translate as t } from "../../translations";
-
-const navigationItems = [
-  {
-    label: "About Us",
-    children: ["Introduction", "Vision & Mission"],
-  },
-  {
-    label: "Allottee Corner",
-    children: ["Allottee Login", "Payment Details"],
-  },
-  {
-    label: "Employee Corner",
-    children: ["Employee Login"],
-  },
-  {
-    label: "Citizen Corner",
-    children: ["Citizen Services"],
-  },
-  {
-    label: "Reg/E-Tender",
-    children: ["Registration", "Tenders"],
-  },
-  {
-    label: "Architect",
-    children: ["Architect Services"],
-  },
-];
+import {
+  getInnerPageByTitle,
+  navigationItems,
+} from "../../data/innerPages";
 
 const Navbar = () => {
   const { language } = useTheme();
@@ -36,9 +14,9 @@ const Navbar = () => {
     <nav className="navbar navbar-expand-lg main-navbar">
       <div className="container">
 
-        <a className="navbar-brand d-lg-none" href="/">
+        <Link className="navbar-brand d-lg-none" to="/">
           {t("Madhya Pradesh Housing Board", language)}
-        </a>
+        </Link>
 
         <button
           className="navbar-toggler"
@@ -57,32 +35,41 @@ const Navbar = () => {
           <ul className="navbar-nav align-items-lg-center">
 
             <li className="nav-item">
-              <a className="nav-link" href="/">
+              <NavLink className="nav-link" to="/" end>
                 <FaHome className="me-1" />
                 {t("Home", language)}
-              </a>
+              </NavLink>
             </li>
 
             {navigationItems.map((item) => (
               <li className="nav-item dropdown" key={item.label}>
-                <a
-                  className="nav-link dropdown-toggle"
-                  href="#"
-                  role="button"
+                <button
+                  className="nav-link dropdown-toggle border-0"
+                  type="button"
                   data-bs-toggle="dropdown"
                   aria-expanded="false"
                 >
                   {t(item.label, language)}
-                </a>
+                </button>
 
                 <ul className="dropdown-menu">
-                  {item.children.map((child) => (
-                    <li key={child}>
-                      <a className="dropdown-item" href="#">
-                        {t(child, language)}
-                      </a>
-                    </li>
-                  ))}
+                  {item.children.map((child) => {
+                    const page = getInnerPageByTitle(child);
+                    if (!page) {
+                      throw new Error(`No route configured for "${child}".`);
+                    }
+
+                    return (
+                      <li key={child}>
+                        <NavLink
+                          className="dropdown-item"
+                          to={page.path}
+                        >
+                          {t(child, language)}
+                        </NavLink>
+                      </li>
+                    );
+                  })}
                 </ul>
               </li>
             ))}
