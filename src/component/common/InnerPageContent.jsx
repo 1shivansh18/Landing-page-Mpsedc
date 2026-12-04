@@ -7,7 +7,9 @@ import {
   FaSearch,
   FaTimes,
 } from "react-icons/fa";
+import { useTheme } from "../../context/ThemeContext";
 import { slugifyPageTitle } from "../../data/innerPages";
+import { translate as t } from "../../translations";
 
 export function NoticeCard({ children }) {
   if (!children) return null;
@@ -52,6 +54,7 @@ export function ResourceTable({
   records = [],
   columns,
 }) {
+  const { language } = useTheme();
   const [query, setQuery] = useState("");
   const filteredRecords = useMemo(() => {
     const searchTerm = query.trim().toLowerCase();
@@ -74,13 +77,13 @@ export function ResourceTable({
         <div className="inner-search">
           <FaSearch aria-hidden="true" />
           <label className="visually-hidden" htmlFor="resource-search">
-            Search this list
+            {t("Search this list", language)}
           </label>
           <input
             id="resource-search"
             type="search"
             className="form-control"
-            placeholder="Search this list"
+            placeholder={t("Search this list", language)}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
@@ -94,10 +97,10 @@ export function ResourceTable({
               <th scope="col">#</th>
               {columns.map(([key, label]) => (
                 <th scope="col" key={key}>
-                  {label}
+                  {t(label, language)}
                 </th>
               ))}
-              <th scope="col">Document</th>
+              <th scope="col">{t("Document", language)}</th>
             </tr>
           </thead>
           <tbody>
@@ -115,7 +118,8 @@ export function ResourceTable({
                       target="_blank"
                       rel="noreferrer"
                     >
-                      View / download <FaExternalLinkAlt aria-hidden="true" />
+                      {t("View / download", language)}{" "}
+                      <FaExternalLinkAlt aria-hidden="true" />
                     </a>
                   ) : (
                     "—"
@@ -127,8 +131,8 @@ export function ResourceTable({
               <tr>
                 <td colSpan={columns.length + 2}>
                   {records.length === 0
-                    ? "Verified documents are not available in this build."
-                    : "No results match your search."}
+                    ? t("Verified documents are not available in this build.", language)
+                    : t("No results match your search.", language)}
                 </td>
               </tr>
             )}
@@ -140,31 +144,39 @@ export function ResourceTable({
 }
 
 export function DocumentTable({ page }) {
+  const { language } = useTheme();
+  const category = t(page.documentCategory || "reference", language);
+
   return (
     <ResourceTable
-      title="Documents and resources"
-      description={`Browse available ${page.documentCategory?.toLowerCase() || "reference"} files.`}
+      title={t("Documents and resources", language)}
+      description={t("Browse available {category} files.", language, { category })}
       records={page.documents}
       columns={[
-        ["title", "Document"],
-        ["category", "Category"],
-        ["updated", "Last updated"],
+        ["title", t("Document", language)],
+        ["category", t("Category", language)],
+        ["updated", t("Last updated", language)],
       ]}
     />
   );
 }
 
 export function TenderTable({ page }) {
+  const { language } = useTheme();
+
   return (
     <ResourceTable
-      title="Tender notices"
-      description="Search published procurement notices and their supporting documents."
+      title={t("Tender notices", language)}
+      description={t(
+        "Search published procurement notices and their supporting documents.",
+        language,
+      )}
       records={page.tenders}
       columns={[
-        ["number", "Tender number"],
-        ["title", "Tender title"],
-        ["published", "Publication date"],
-        ["deadline", "Last date"],
+        ["number", t("Tender number", language)],
+        ["title", t("Tender title", language)],
+        ["published", t("Publication date", language)],
+        ["deadline", t("Last date", language)],
       ]}
     />
   );
@@ -197,6 +209,7 @@ export function RecordCards({
 }
 
 export function LocationCards({ locations = [] }) {
+  const { language } = useTheme();
   if (!locations.length) return null;
 
   return (
@@ -218,7 +231,8 @@ export function LocationCards({ locations = [] }) {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  View map <FaExternalLinkAlt aria-hidden="true" />
+                  {t("View map", language)}{" "}
+                  <FaExternalLinkAlt aria-hidden="true" />
                 </a>
               )}
             </div>
@@ -265,6 +279,7 @@ export function FaqAccordion({ title, faqs = [] }) {
 }
 
 export function PhotoGallery({ images = [] }) {
+  const { language } = useTheme();
   const [selectedImage, setSelectedImage] = useState(null);
 
   useEffect(() => {
@@ -287,10 +302,21 @@ export function PhotoGallery({ images = [] }) {
               className="inner-gallery-item"
               type="button"
               onClick={() => setSelectedImage(image)}
-              aria-label={`Preview gallery image ${index + 1}`}
+              aria-label={t("Preview gallery image {index}", language, {
+                index: index + 1,
+              })}
             >
-              <img src={`/images/${image}`} alt={`Board gallery ${index + 1}`} />
-              <span>Image {String(index + 1).padStart(2, "0")}</span>
+              <img
+                src={`/images/${image}`}
+                alt={t("Board gallery {index}", language, {
+                  index: index + 1,
+                })}
+              />
+              <span>
+                {t("Image {index}", language, {
+                  index: String(index + 1).padStart(2, "0"),
+                })}
+              </span>
             </button>
           </div>
         ))}
@@ -300,7 +326,7 @@ export function PhotoGallery({ images = [] }) {
           className="inner-lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label="Gallery image preview"
+          aria-label={t("Gallery image preview", language)}
           onClick={(event) => {
             if (event.target === event.currentTarget) setSelectedImage(null);
           }}
@@ -309,11 +335,14 @@ export function PhotoGallery({ images = [] }) {
             className="inner-lightbox-close"
             type="button"
             onClick={() => setSelectedImage(null)}
-            aria-label="Close image preview"
+            aria-label={t("Close image preview", language)}
           >
             <FaTimes aria-hidden="true" />
           </button>
-          <img src={`/images/${selectedImage}`} alt="Selected Board gallery" />
+          <img
+            src={`/images/${selectedImage}`}
+            alt={t("Selected Board gallery", language)}
+          />
         </div>
       )}
     </>
@@ -321,13 +350,17 @@ export function PhotoGallery({ images = [] }) {
 }
 
 export function WorkspaceCard() {
+  const { language } = useTheme();
+
   return (
     <aside className="card inner-workspace-note">
       <div className="card-body">
-        <span>Secure staff access</span>
+        <span>{t("Secure staff access", language)}</span>
         <p>
-          Use only the Board&apos;s verified official workspace address. Never
-          share your password or one-time verification code.
+          {t(
+            "Use only the Board's verified official workspace address. Never share your password or one-time verification code.",
+            language,
+          )}
         </p>
         <FaArrowRight aria-hidden="true" />
       </div>

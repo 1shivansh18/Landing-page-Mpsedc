@@ -77,11 +77,11 @@ const Navbar = () => {
           </ul>
 
           <div className="navbar-actions ms-lg-auto d-flex gap-2">
-            <a href="#" className="btn booking-btn">
+            <a href="https://mphousing.mp.gov.in/gis_mphidb/Home" target="_blank" className="btn booking-btn">
               {t("Bookings Open", language)}
             </a>
 
-            <a href="#" className="btn old-site-btn">
+            <a href="https://www.mphousing.in/" target="_blank" className="btn old-site-btn">
               {t("Old Site ↗", language)}
             </a>
           </div>

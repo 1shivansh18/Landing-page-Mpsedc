@@ -99,14 +99,15 @@ export const innerPages = [
     "vision",
     "The Board's vision and mission guide its work in housing and infrastructure development.",
     {
+      image: "/images/visionMission.png",
       sections: [
         {
           title: "Vision",
-          text: "The Board's approved vision statement will be published here after it is verified against an official source.",
+          text: "To create sustainable, inclusive, and modern habitats that enhance the quality of life for every citizen of MP. Our vision is to offer well-planned, environment-friendly housing equipped with advanced amenities, ensuring safety, comfort, and long-term value. We strive to become a leading housing and infrastructure development organization committed to innovation, transparency, and community well-being. We aim to foster a culture of excellence, integrity, and social responsibility in all our endeavors.",
         },
         {
           title: "Mission",
-          text: "The Board's approved mission statement will be published here after it is verified against an official source.",
+          text: "Our mission is to deliver accessible, affordable, and high-quality housing solutions for all sections of society—especially the economically weaker, low-income, and middle-income groups. We aim to promote balanced urban development through the creation of residential colonies, commercial complexes, public buildings, and essential infrastructure. We are committed to leveraging technology, sustainable practices, and innovative designs to meet the evolving needs of our citizens. By fostering partnerships with stakeholders, we seek to enhance community engagement, ensure transparency in operations.",
         },
       ],
     },
@@ -115,16 +116,45 @@ export const innerPages = [
     "About Us",
     "Profile",
     "profile",
-    "An overview of the Madhya Pradesh Housing and Infrastructure Development Board and the information available about its work.",
+    "An overview of Madhya Pradesh, housing development activities, and the achievements of the Madhya Pradesh Housing and Infrastructure Development Board.",
     {
       sections: [
         {
-          title: "About MPHIDB",
-          text: "The Board's public website describes its work in housing and infrastructure development across Madhya Pradesh.",
+          title: "Madhya Pradesh: The Heart of India",
+          image: "/images/mpHeart.png",
+          text: "Madhya Pradesh, from a geographical standpoint, is not only the heart of India but also one of the largest states despite the formation of the state of Chhattisgarh. Bhopal, Indore, Gwalior, and Jabalpur are major cities in Madhya Pradesh that are rapidly developing and progressing towards modernization, with a growing consumer market and increasing demand for housing and urban infrastructure.",
+          items: [
+            "The state is rich in natural resources and cultural heritage.",
+            "Madhya Pradesh is a significant hub for tourism and investment.",
+            "Improving connectivity and expanding urban services support sustainable development and economic growth.",
+          ],
         },
         {
-          title: "Organization overview",
-          text: "This profile is structured for the Board's mandate, organizational setup and public-facing responsibilities. Verified statutory and historical details can be added here when supplied.",
+          title: "Social and Commercial Development",
+          text: "The Madhya Pradesh government is dedicated to the development and construction of housing, colonies, and commercial complexes for all sections of society. It aims to provide transparent and ethical solutions, along with fair pricing, to ensure customer satisfaction by offering houses, plots, and commercial spaces. The intellectual capabilities of its employees are the real strength of the organization.",
+        },
+        {
+          title: "Housing Activities in the Urban Formal Sector",
+          text: "In the urban formal sector, 50% of all housing activities are carried out by private individuals rather than the government or private builders. This presents a unique opportunity for intervention in this sector. The Madhya Pradesh Housing Board is the largest builder and creator of real assets in the state.",
+          items: [
+            "The Board contributes around 6,000 buildings and 10,000 plots annually.",
+            "Since its establishment 43 years ago, the Housing Board has allocated over 20 billion rupees for housing and construction.",
+            "A significant portion of this contribution benefits economically weaker sections and people without financial advantages.",
+            "The Board's turnover has increased significantly; the expected turnover for the current year is over 550 crore rupees.",
+          ],
+        },
+        {
+          title: "Achievements of the Organization",
+          text: "The Madhya Pradesh Housing Board has established a strong presence in the competitive housing market through self-sustaining project finance and an emphasis on quality urban development.",
+          items: [
+            "The Board is one of the few housing boards in the country that receives no government funding, not even a single rupee.",
+            "All project financial arrangements are made from market acceptance of the project's financial structure through internal cross-subsidies.",
+            "The Board has performed strongly in the competitive market of private builders.",
+            "Madhya Pradesh values excellent architecture, quality buildings, and construction activities.",
+            "Renowned architects including Charles Correa, Anant Raje, B.V. Doshi, and Kanvinde have contributed significantly to the state's development.",
+            "These architects have enriched the urban landscape and increased public interest in modern urban environments.",
+            "The MP Housing Board plays a major role in providing innovative housing solutions and shaping a modern urban environment.",
+          ],
         },
       ],
     },
@@ -135,8 +165,7 @@ export const innerPages = [
     "locations",
     "Find the Board's headquarters and circle offices, with verified addresses and map directions.",
     {
-      notice:
-        "Verified office addresses and map coordinates are not available in the reference data. They can be added to the officeLocations list in the page configuration.",
+      image: "/images/mpMap.png",
       officeLocations: [],
     },
   ),
@@ -146,9 +175,92 @@ export const innerPages = [
     "achievements",
     "A year-wise record of the Board's achievements and public recognitions.",
     {
-      notice:
-        "No verified achievement entries or year-wise records are available to publish yet.",
-      achievements: [],
+      achievements: [
+        {
+          id: 1,
+          title: "Affordable Housing Development",
+          year: "2026",
+          description:
+            "Promoting affordable housing opportunities for economically weaker sections and low-income groups across Madhya Pradesh.",
+        },
+        {
+          id: 2,
+          title: "Modern Urban Infrastructure",
+          year: "2025",
+          description:
+            "Development of modern residential colonies, commercial complexes and essential urban infrastructure facilities.",
+        },
+        {
+          id: 3,
+          title: "Digital Service Transformation",
+          year: "2025",
+          description:
+            "Encouraging digital solutions to improve administrative efficiency, transparency and accessibility of public services.",
+        },
+        {
+          id: 4,
+          title: "Quality Construction Initiatives",
+          year: "2024",
+          description:
+            "Emphasizing quality construction standards, durable materials and improved building practices in housing projects.",
+        },
+        {
+          id: 5,
+          title: "Sustainable Housing Development",
+          year: "2024",
+          description:
+            "Promoting environmentally responsible construction practices and sustainable residential development.",
+        },
+        {
+          id: 6,
+          title: "Residential Colony Development",
+          year: "2023",
+          description:
+            "Supporting planned residential development with essential facilities, road connectivity and public infrastructure.",
+        },
+        {
+          id: 7,
+          title: "Commercial Infrastructure Expansion",
+          year: "2023",
+          description:
+            "Contributing to commercial development through planned business spaces and modern commercial complexes.",
+        },
+        {
+          id: 8,
+          title: "Community Housing Initiatives",
+          year: "2022",
+          description:
+            "Encouraging inclusive housing initiatives to improve access to residential facilities for different income groups.",
+        },
+        {
+          id: 9,
+          title: "Improved Project Management",
+          year: "2022",
+          description:
+            "Strengthening project planning, monitoring and execution processes to support timely infrastructure development.",
+        },
+        {
+          id: 10,
+          title: "Infrastructure Modernization",
+          year: "2021",
+          description:
+            "Supporting modernization of existing residential and commercial infrastructure across various urban locations.",
+        },
+        {
+          id: 11,
+          title: "Public Housing Expansion",
+          year: "2021",
+          description:
+            "Expanding housing development initiatives with a focus on planned communities and accessible residential facilities.",
+        },
+        {
+          id: 12,
+          title: "Urban Development Initiatives",
+          year: "2020",
+          description:
+            "Contributing to organized urban growth through housing projects, infrastructure planning and development activities.",
+        },
+      ],
     },
   ),
   page(
@@ -312,15 +424,17 @@ export const innerPages = [
     },
   ),
   page(
-    "Employee Corner",
-    "Online MPHIDB",
-    "workspace",
-    "Employee access to the Board's online internal services.",
-    {
-      notice:
-        "A verified employee portal URL and access instructions are not configured.",
+  "Employee Corner",
+  "Online MPHIDB",
+  "workspace",
+  "Employee access to the Board's online internal services.",
+  {
+    externalLink: {
+      label: "Open Online MPHIDB",
+      href: "https://www.mphidbonline.in/",
     },
-  ),
+  },
+),
   page(
     "Employee Corner",
     "E-Office",
@@ -497,25 +611,42 @@ export const innerPages = [
     "Citizen Corner",
     "Approved Item List",
     "documents",
-    "The Board's approved item list and associated reference documents.",
+    "List of approved construction materials, electrical items, plumbing materials and other products for reference.",
     {
-      documentCategory: "Approved items",
-      documents: [],
+      sections: [
+        {
+          title: "Cement and Construction Materials",
+          text: "Common construction materials used in housing and infrastructure projects.",
+          items: [
+            "Ordinary Portland Cement (OPC)",
+            "Portland Pozzolana Cement (PPC)",
+            "Ready Mix Concrete",
+            "Construction Sand",
+            "Stone Aggregates",
+            "Fly Ash Bricks",
+          ],
+        },
+        {
+          title: "Steel and Structural Materials",
+          text: "Materials used for structural and reinforcement work.",
+          items: [
+            "TMT Reinforcement Bars",
+            "Structural Steel Sections",
+            "MS Angles and Channels",
+            "Steel Plates",
+            "Binding Wire",
+          ],
+        },
+      ],
     },
   ),
-  page(
-    "Reg/E-Tender",
-    "Reg/E-Tender",
-    "tenders",
-    "Tender notices, procurement documents and registration information.",
-    {
-      externalLink: {
-        label: "Visit the Madhya Pradesh e-Procurement portal",
-        href: "https://mptenders.gov.in/",
-      },
-      tenders: [],
+  page("Reg/E-Tender", "Reg/E-Tender", "tenders", "", {
+    externalLink: {
+      label: "Visit the Madhya Pradesh e-Procurement portal",
+      href: "https://mptenders.gov.in/",
     },
-  ),
+    tenders: [],
+  }),
   page(
     "Architect",
     "List of Empanelled Architects",

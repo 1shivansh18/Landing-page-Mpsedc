@@ -1,5 +1,8 @@
+import { useMemo } from "react";
 import InnerPageFrame from "./InnerPageFrame";
+import { useTheme } from "../../context/ThemeContext";
 import { getInnerPageByTitle } from "../../data/innerPages";
+import { translatePageData } from "../../translations";
 
 export default function createInnerPage(title, Content) {
   const page = getInnerPageByTitle(title);
@@ -9,9 +12,15 @@ export default function createInnerPage(title, Content) {
   }
 
   function InnerPageRoute() {
+    const { language } = useTheme();
+    const localizedPage = useMemo(
+      () => translatePageData(page, language),
+      [language],
+    );
+
     return (
-      <InnerPageFrame page={page}>
-        <Content page={page} />
+      <InnerPageFrame page={localizedPage}>
+        <Content page={localizedPage} language={language} />
       </InnerPageFrame>
     );
   }

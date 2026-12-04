@@ -42,7 +42,7 @@ const WhatsNew = () => {
             className="badge bg-white shadow-sm px-3 py-2 mb-2"
             style={{
               color: "var(--primary-color)",
-              fontSize: "15px",
+              fontSize: "0.9375rem",
               borderRadius: "var(--border-radius)",
             }}
           >
@@ -122,7 +122,7 @@ const WhatsNew = () => {
                         className="mb-1"
                         style={{
                           color: "var(--heading-color)",
-                          fontSize: "14px",
+                          fontSize: "0.875rem",
                         }}
                       >
                         {t(item.title, language)}

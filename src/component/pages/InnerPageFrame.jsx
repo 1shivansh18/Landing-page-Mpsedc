@@ -5,7 +5,10 @@ import { translate as t } from "../../translations";
 
 function PageBreadcrumb({ group, title, language }) {
   return (
-    <nav aria-label="Breadcrumb" className="inner-breadcrumb">
+    <nav
+      aria-label={t("Breadcrumb", language)}
+      className="inner-breadcrumb"
+    >
       <ol className="breadcrumb mb-0">
         <li className="breadcrumb-item">
           <Link to="/">{t("Home", language)}</Link>
@@ -23,11 +26,11 @@ export default function InnerPageFrame({ page, children }) {
   const { language } = useTheme();
 
   useEffect(() => {
-    document.title = `${page.title} | MPHIDB`;
+    document.title = `${t(page.title, language)} | MPHIDB`;
     return () => {
       document.title = "MPHIDB";
     };
-  }, [page.title]);
+  }, [language, page.title]);
 
   return (
     <main className="inner-page">
@@ -42,7 +45,7 @@ export default function InnerPageFrame({ page, children }) {
             {t(page.group, language)}
           </span>
           <h1>{t(page.title, language)}</h1>
-          <p>{page.description}</p>
+          <p>{t(page.description, language)}</p>
         </header>
         <div className="inner-page-content d-flex flex-column gap-3">
           {children}

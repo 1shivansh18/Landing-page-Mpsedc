@@ -1,14 +1,12 @@
 import {
-  NoticeCard,
-  ServiceButton,
-  TenderTable,
+  
+  ServiceButton
+  
 } from "../../common/InnerPageContent";
 import createInnerPage from "../createInnerPage";
 
 export default createInnerPage("Reg/E-Tender", ({ page }) => (
   <>
-    <NoticeCard>{page.notice}</NoticeCard>
-    <TenderTable page={page} />
     <ServiceButton link={page.externalLink} />
   </>
 ));

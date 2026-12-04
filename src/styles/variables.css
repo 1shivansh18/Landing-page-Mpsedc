@@ -1,5 +1,6 @@
 /* LIGHT MODE */
 :root {
+  --global-font-size: 16px;
   --primary-color: #23466a;
   --secondary-color: #376b9a;
   --accent-color: #f4a340;

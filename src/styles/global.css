@@ -10,6 +10,7 @@
 
 html {
   scroll-behavior: smooth;
+  font-size: var(--global-font-size, 16px);
 }
 
 html[lang="hi"] body {
@@ -18,6 +19,7 @@ html[lang="hi"] body {
 
 body {
   font-family: var(--font-primary);
+  font-size: 1rem;
   background-color: var(--background-color);
   color: var(--text-color);
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -113,7 +115,7 @@ footer {
 
 .main-navbar .navbar-nav .nav-link {
   color: var(--nav-link-color) !important;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   padding: 13px 15px;
   transition: all 0.2s ease;
@@ -138,7 +140,7 @@ footer {
 .main-navbar .dropdown-item {
   color: var(--text-color);
   font-family: "Inter", sans-serif;
-  font-size: 14px;
+  font-size: 0.875rem;
   padding: 9px 12px;
 }
 
@@ -151,7 +153,7 @@ footer {
 .booking-btn {
   background-color: #d94335;
   color: #ffffff;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 
@@ -164,7 +166,7 @@ footer {
 .old-site-btn {
   border: 1px solid var(--primary-color);
   color: var(--primary-color);
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 
@@ -240,7 +242,9 @@ footer {
 }
 
 .inner-page .container {
-  max-width: 1140px;
+  max-width: 1320px;
+  padding-right: 8px;
+  padding-left: 8px;
 }
 
 .inner-breadcrumb {
@@ -249,7 +253,7 @@ footer {
 }
 
 .inner-breadcrumb .breadcrumb {
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .inner-breadcrumb .breadcrumb-item,
@@ -274,7 +278,7 @@ footer {
   padding: 6px 10px;
   background-color: var(--accent-color);
   color: var(--secondary-color);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -284,7 +288,7 @@ footer {
 .inner-page-content > h1 {
   margin: 0 0 10px;
   color: var(--heading-color);
-  font-size: clamp(25px, 3vw, 34px);
+  font-size: clamp(1.5625rem, 3vw, 2.125rem);
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.25;
@@ -320,7 +324,7 @@ footer {
 .inner-table-heading h2 {
   margin: 0 0 10px;
   color: var(--heading-color);
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.4;
@@ -364,7 +368,7 @@ footer {
 .inner-record-meta {
   margin-top: 12px;
   color: var(--text-color);
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .inner-table-panel {
@@ -384,7 +388,7 @@ footer {
 
 .inner-table-heading p {
   margin: 0;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .inner-search {
@@ -414,7 +418,7 @@ footer {
 
 .inner-data-table thead th {
   color: var(--heading-color);
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -528,7 +532,7 @@ footer {
   display: block;
   padding: 10px 12px;
   color: var(--heading-color);
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 
@@ -558,7 +562,7 @@ footer {
   border-radius: 3px;
   background: transparent;
   color: #fff;
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 .inner-workspace-note {
@@ -586,6 +590,29 @@ footer {
   top: 24px;
   right: 22px;
   color: var(--secondary-color);
+}
+
+/* Vision and Mission Content */
+.vision-mission-sections .row > div {
+  width: 100%;
+}
+
+/* Image Container */
+.vision-mission-image {
+  width: 100%;
+  height: 100%;
+  min-height: 450px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+/* Image */
+.vision-mission-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 450px;
+  object-fit :fill;
+  display: block;
 }
 
 @media (max-width: 767.98px) {

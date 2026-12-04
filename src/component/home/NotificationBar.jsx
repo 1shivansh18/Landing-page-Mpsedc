@@ -47,7 +47,7 @@ const NotificationBar = () => {
 
               {latestNotification.isNew && (
                 <span className="badge bg-danger">
-                  NEW
+                  {t("NEW", language)}
                 </span>
               )}
 

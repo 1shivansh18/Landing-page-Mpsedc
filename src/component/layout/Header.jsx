@@ -6,7 +6,16 @@ import { translate as t } from "../../translations";
 
 
 const Header = () => {
-  const { theme, toggleTheme, language, toggleLanguage, textSize, setTextSize } = useTheme();
+  const {
+    theme,
+    toggleTheme,
+    language,
+    toggleLanguage,
+    textSize,
+    increaseTextSize,
+    decreaseTextSize,
+    resetTextSize,
+  } = useTheme();
   const topBarRef = useRef(null);
 
   useLayoutEffect(() => {
@@ -47,7 +56,7 @@ const Header = () => {
     <div className="d-flex align-items-center gap-2">
       <span
         className="fw-bold"
-        style={{ fontSize: "13px", color: "#f4c66a" }}
+        style={{ fontSize: "0.8125rem", color: "#f4c66a" }}
       >
         {t("GOVERNMENT OF MADHYA PRADESH", language)}
       </span>
@@ -69,9 +78,10 @@ const Header = () => {
       <button
         type="button"
         className="btn btn-sm btn-outline-light px-2 py-0"
-        onClick={() => setTextSize("18px")}
+        onClick={increaseTextSize}
+        disabled={textSize >= 20}
         aria-label={t("Increase text size", language)}
-        aria-pressed={textSize === "18px"}
+        aria-disabled={textSize >= 20}
       >
         A+
       </button>
@@ -79,9 +89,9 @@ const Header = () => {
       <button
         type="button"
         className="btn btn-sm btn-outline-light px-2 py-0"
-        onClick={() => setTextSize("16px")}
+        onClick={resetTextSize}
         aria-label={t("Use default text size", language)}
-        aria-pressed={textSize === "16px"}
+        aria-pressed={textSize === 16}
       >
         A
       </button>
@@ -89,9 +99,10 @@ const Header = () => {
       <button
         type="button"
         className="btn btn-sm btn-outline-light px-2 py-0"
-        onClick={() => setTextSize("14px")}
+        onClick={decreaseTextSize}
+        disabled={textSize <= 14}
         aria-label={t("Decrease text size", language)}
-        aria-pressed={textSize === "14px"}
+        aria-disabled={textSize <= 14}
       >
         A-
       </button>
@@ -147,7 +158,7 @@ const Header = () => {
 
               <img
                 src="/images/mainLogo.png"
-                alt="MPHIDB Logo"
+                alt={t("MPHIDB Logo", language)}
                 style={{
                   width: "75px",
                   height: "75px",
@@ -158,7 +169,10 @@ const Header = () => {
               <div>
                 <span
                   className="fw-semibold"
-                  style={{ color: "white", fontSize: "23px", }}
+                  style={{
+                    color: "white",
+                    fontSize: "1.4375rem",
+                  }}
                 >
                   {t("Madhya Pradesh", language)}
                 </span>
@@ -167,7 +181,8 @@ const Header = () => {
                   className="mb-0 fw-bold"
                   style={{
                     color: "#f4c66a",
-                    fontSize: "clamp(18px, 2vw, 25px)"
+                    fontSize:
+                      "clamp(1.125rem, 2vw, 1.5625rem)",
                   }}
                 >
                   {t("Housing and Infrastructure Development Board", language)}
@@ -182,7 +197,7 @@ const Header = () => {
               style={{
     color: "#f4c66a",
     fontFamily: "var(--font-hindi)",
-    fontSize: "clamp(18px, 2vw, 25px)"
+    fontSize: "clamp(1.125rem, 2vw, 1.5625rem)",
   }}
             >
               {t('हम मकान नहीं, "घर" बनाते हैं', language)}
